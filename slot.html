@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video Slot</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="center-box">
+  <h2>Video Reward Slot</h2>
+  <video id="slotAd" width="320" controls>
+    <source src="assets/slot-ad.mp4" type="video/mp4">
+  </video>
+  <button class="btn" id="claimSlot">Claim 20 Points</button>
+  <p id="slotStatus"></p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="script.js"></script>
+<script>
+document.getElementById('claimSlot').addEventListener('click', async ()=>{
+  const v = document.getElementById('slotAd');
+  if(v.currentTime < 5) return document.getElementById('slotStatus').innerText = 'Tonton minimal 5 detik';
+  const uid = localStorage.getItem('uid');
+  if(!uid) return alert('Login dulu');
+  const { data } = await supabase.from('users').select('points').eq('id', uid).single();
+  const newPoints = (data.points||0)+20;
+  await supabase.from('users').update({ points: newPoints }).eq('id', uid);
+  document.getElementById('slotStatus').innerText = 'Dapat 20 poin!';
+});
+</script>
+</body></html>

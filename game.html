@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Game Tebas Buah</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="center-box">
+  <h2>Tebas Buah</h2>
+  <p>Ketuk tombol untuk menebas, 100 tebas = 1 poin</p>
+  <button id="btnSlash" class="btn">Tebas</button>
+  <p id="counter">0 / 100</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="script.js"></script>
+<script>
+let counter=0;
+let lastTime=0;
+document.getElementById('btnSlash').addEventListener('click', async ()=>{
+  const now = Date.now();
+  if(now - lastTime < 80) return;
+  lastTime = now;
+  counter++;
+  document.getElementById('counter').innerText = counter + ' / 100';
+  if(counter>=100){
+    counter=0;
+    document.getElementById('counter').innerText = '0 / 100';
+    const uid = localStorage.getItem('uid');
+    if(!uid) return alert('Login dulu');
+    const { data } = await supabase.from('users').select('points').eq('id', uid).single();
+    const newPoints = (data.points || 0) + 1;
+    await supabase.from('users').update({ points: newPoints }).eq('id', uid);
+    alert('+1 point!');
+    const pv = document.getElementById('pointsVal');
+    if(pv) pv.innerText = newPoints;
+  }
+});
+</script>
+</body></html>

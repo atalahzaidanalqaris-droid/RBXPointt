@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Withdraw</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="center-box">
+  <h2>Withdraw Robux</h2>
+  <p>Minimum 1000 points</p>
+  <input id="rbxUser" placeholder="Roblox Username">
+  <input id="wdAmount" placeholder="Points to spend" type="number">
+  <button class="btn" id="btnWD">Request Withdraw</button>
+  <div id="wdMsg"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="script.js"></script>
+<script>
+document.getElementById('btnWD').addEventListener('click', async ()=>{
+  const uid = localStorage.getItem('uid');
+  if(!uid) return alert('Login dulu');
+  const rbx = document.getElementById('rbxUser').value.trim();
+  const amount = parseInt(document.getElementById('wdAmount').value);
+  if(!rbx || !amount) return alert('Isi semua');
+  if(amount < 1000) return alert('Minimal withdraw 1000 points');
+  const { data } = await supabase.from('users').select('points').eq('id', uid).single();
+  if((data.points||0) < amount) return alert('Poin tidak cukup');
+  await supabase.from('withdraws').insert([{ user_id: uid, roblox_username: rbx, amount: amount, status: 'pending' }]);
+  await supabase.from('users').update({ points: data.points - amount }).eq('id', uid);
+  document.getElementById('wdMsg').innerText = 'Permintaan withdraw terkirim. Menunggu approve admin.';
+});
+</script>
+</body></html>

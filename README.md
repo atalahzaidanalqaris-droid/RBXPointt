@@ -1,1 +1,1 @@
-# RBXPointt
+RBXPoint Premium - Full package. See schema.sql to create tables. Replace SUPABASE URL and ANON key in script.js if needed.

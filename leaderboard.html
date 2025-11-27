@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Leaderboard</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="center-box">
+  <h2>Leaderboard</h2>
+  <div id="board">Loading...</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="script.js"></script>
+<script>
+async function loadLB(){
+  const { data } = await supabase.from('users').select('username,points').order('points',{ascending:false}).limit(100);
+  let html = '<ol>';
+  data.forEach(u=> html += '<li>'+u.username+' — '+u.points+' pts</li>');
+  html += '</ol>';
+  document.getElementById('board').innerHTML = html;
+}
+loadLB();
+</script>
+</body></html>

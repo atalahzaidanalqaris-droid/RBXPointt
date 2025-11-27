@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin Users</title><link rel="stylesheet" href="../style.css"></head><body>
+<h2>Users</h2>
+<div id="ulist">Loading...</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="../script.js"></script>
+<script>
+async function loadUsers(){
+  const { data } = await supabase.from('users').select('*').order('points',{ascending:false});
+  let html='';
+  data.forEach(u=> html += '<div class="card"><b>'+u.username+'</b><br>'+u.email+'<br>Points: '+u.points+'<br><button onclick="editPoints(\''+u.id+'\')">Edit Points</button> <button onclick="ban(\''+u.id+'\')">Ban</button></div>');
+  document.getElementById('ulist').innerHTML=html;
+}
+async function editPoints(id){ const p=prompt('Masukkan poin baru'); if(p!==null) await supabase.from('users').update({points:parseInt(p)}).eq('id',id); loadUsers(); }
+async function ban(id){ if(confirm('Ban user?')) await supabase.from('users').delete().eq('id',id); loadUsers(); }
+loadUsers();
+</script>
+</body></html>

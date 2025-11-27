@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Register — RBXPoint</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="form-box">
+  <h2>Register</h2>
+  <input id="username" placeholder="Username">
+  <input id="email" placeholder="Email" type="email">
+  <input id="password" placeholder="Password" type="password">
+  <button id="btnRegister" class="btn">Register</button>
+  <p>Sudah punya akun? <a href="login.html">Login</a></p>
+  <div id="msg"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="script.js"></script>
+<script>
+document.getElementById('btnRegister').addEventListener('click', async ()=>{
+  const username=document.getElementById('username').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const password=document.getElementById('password').value;
+  if(!username||!email||!password){ document.getElementById('msg').innerText='Isi semua field'; return; }
+  const { data, error } = await supabase.from('users').insert([{ username: username, email: email, password: password, points:0 }]);
+  if(error){ document.getElementById('msg').innerText = error.message; return; }
+  document.getElementById('msg').innerText = 'Akun dibuat. Silakan login.';
+});
+</script>
+</body></html>

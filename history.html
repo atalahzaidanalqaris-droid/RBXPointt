@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>History</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="center-box">
+  <h2>Riwayat Withdraw</h2>
+  <div id="hist">Loading...</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="script.js"></script>
+<script>
+async function loadHistory(){
+  const user = (await supabase.auth.getUser()).data.user;
+  const uid = user.id;
+  const { data } = await supabase.from('withdraws').select('*').eq('user_id', uid).order('created_at',{ascending:false});
+  let html = '<ul>';
+  data.forEach(w => { html += '<li>'+w.amount+' — '+w.status+' — '+new Date(w.created_at).toLocaleString()+'</li>'; });
+  html += '</ul>';
+  document.getElementById('hist').innerHTML = html;
+}
+loadHistory();
+</script>
+</body></html>

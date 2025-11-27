@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="center-box">
+  <h2>Dashboard</h2>
+  <div id="profile" class="card">Loading...</div>
+  <div class="actions">
+    <a class="btn" href="game.html">Game</a>
+    <a class="btn" href="offerwall.html">Offerwall</a>
+    <a class="btn" href="withdraw.html">Withdraw</a>
+    <a class="btn" href="leaderboard.html">Leaderboard</a>
+    <a class="btn" href="history.html">Riwayat</a>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="script.js"></script>
+<script>
+async function loadProfile(){
+  const uid = localStorage.getItem('uid');
+  if(!uid) return window.location='login.html';
+  const { data } = await supabase.from('users').select('username,email,points').eq('id', uid).single();
+  if(!data) return document.getElementById('profile').innerText='User tidak ditemukan';
+  document.getElementById('profile').innerHTML = '<p><b>'+data.username+'</b></p><p>'+data.email+'</p><p>Poin: <span id="pointsVal">'+data.points+'</span></p>';
+}
+loadProfile();
+</script>
+</body></html>

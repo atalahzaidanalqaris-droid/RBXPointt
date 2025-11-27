@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login — RBXPoint</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="form-box">
+  <h2>Login</h2>
+  <input id="email" placeholder="Email" type="email">
+  <input id="password" placeholder="Password" type="password">
+  <button id="btnLogin" class="btn">Login</button>
+  <p>Belum punya akun? <a href="register.html">Register</a></p>
+  <div id="msg"></div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="script.js"></script>
+<script>
+document.getElementById('btnLogin').addEventListener('click', async ()=>{
+  const email=document.getElementById('email').value;
+  const password=document.getElementById('password').value;
+  try{
+    const result = await supabase.auth.signInWithPassword({ email: email, password: password });
+    if(result.error) { document.getElementById('msg').innerText = result.error.message; return; }
+    const data = result.data;
+    localStorage.setItem('uid', data.user.id);
+    window.location = 'dashboard.html';
+  }catch(e){ document.getElementById('msg').innerText = e.message; }
+});
+</script>
+</body></html>

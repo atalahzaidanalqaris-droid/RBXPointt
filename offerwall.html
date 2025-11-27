@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Offerwall</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="center-box">
+  <h2>Offerwall</h2>
+  <p>Complete tasks or watch ads to earn points.</p>
+  <button class="btn" id="claimOffer">Claim 10 Points (dummy)</button>
+  <p style="margin-top:10px">Offerwall iframe (paste provider iframe here)</p>
+  <div style="max-width:600px;margin:auto">
+    <div style="background:#222;color:#fff;padding:20px;border-radius:8px">Offerwall iframe slot — paste provider code here</div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+<script src="script.js"></script>
+<script>
+document.getElementById('claimOffer').addEventListener('click', async ()=>{
+  const uid = localStorage.getItem('uid');
+  if(!uid) return alert('Login dulu');
+  const { data } = await supabase.from('users').select('points').eq('id', uid).single();
+  const newPoints = (data.points||0) + 10;
+  await supabase.from('users').update({ points: newPoints }).eq('id', uid);
+  alert('+10 points (dummy offerwall)');
+  const pv = document.getElementById('pointsVal');
+  if(pv) pv.innerText = newPoints;
+});
+</script>
+</body></html>
